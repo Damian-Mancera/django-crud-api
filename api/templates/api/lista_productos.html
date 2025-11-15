@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Productos</title>
+</head>
+<body>
+    <h1>Productos</h1>
+    <ul id="lista"></ul>
+
+    <script>
+        fetch("/api/productos/")
+            .then(res => res.json())
+            .then(data => {
+                let lista = document.getElementById("lista");
+                data.forEach(p => {
+                    lista.innerHTML += `<li>${p.nombre} - $${p.precio}</li>`;
+                });
+            });
+    </script>
+</body>
+</html>
